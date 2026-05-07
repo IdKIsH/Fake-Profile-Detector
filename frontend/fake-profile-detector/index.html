@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fake Profile Detector</title>
+</head>
+<body>
+
+<h2>Fake Profile Detection</h2>
+
+<input id="followers" placeholder="Followers"><br><br>
+<input id="following" placeholder="Following"><br><br>
+
+<button onclick="predict()">Check Profile</button>
+
+<h3 id="result"></h3>
+
+<script>
+async function predict() {
+  const data = {
+    followers_count: Number(document.getElementById("followers").value),
+    following_count: Number(document.getElementById("following").value)
+  };
+
+  const res = await fetch("http://127.0.0.1:8000/predict", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  });
+
+  const result = await res.json();
+
+  document.getElementById("result").innerText =
+    "Prediction: " + result.prediction +
+    " | Confidence: " + result.confidence;
+}
+</script>
+
+</body>
+</html>
